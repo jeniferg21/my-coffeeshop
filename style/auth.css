@@ -1,0 +1,679 @@
+
+/* =========================================
+   MY COFFEE SHOP - AUTHENTICATION STYLE
+   Login & Register
+========================================= */
+
+
+/* =========================================
+   1. AUTH VARIABLES
+========================================= */
+
+:root {
+    --auth-espresso: #2B1B12;
+    --auth-coffee: #56351F;
+    --auth-brown: #704B2C;
+    --auth-caramel: #C58A35;
+    --auth-gold: #E8AE45;
+    --auth-cream: #FFF9E8;
+    --auth-butter: #F5E7B7;
+    --auth-white: #FFFDF5;
+    --auth-text: #302116;
+    --auth-muted: #806D58;
+    --auth-border: #E9DDBD;
+    --auth-shadow: 0 20px 60px rgba(43, 27, 18, 0.12);
+}
+
+
+/* =========================================
+   2. RESET
+========================================= */
+
+.auth-page {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--auth-cream);
+    color: var(--auth-text);
+    font-family: "DM Sans", sans-serif;
+}
+
+.auth-page * {
+    box-sizing: border-box;
+}
+
+.auth-page a {
+    text-decoration: none;
+}
+
+.auth-page button,
+.auth-page input {
+    font: inherit;
+}
+
+
+/* =========================================
+   3. HEADER
+========================================= */
+
+.auth-header {
+    width: 100%;
+    min-height: 85px;
+    padding: 15px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--auth-white);
+    border-bottom: 1px solid var(--auth-border);
+    position: relative;
+    z-index: 5;
+}
+
+.auth-header .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--auth-espresso);
+}
+
+.auth-header .brand-mark {
+    font-size: 36px;
+    color: var(--auth-caramel);
+}
+
+.auth-header .brand-name {
+    font-family: "Playfair Display", serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.auth-header .brand-name small {
+    display: block;
+    margin-top: 5px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--auth-muted);
+}
+
+.back-home {
+    color: var(--auth-coffee);
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.back-home:hover {
+    color: var(--auth-caramel);
+}
+
+
+/* =========================================
+   4. MAIN LAYOUT
+========================================= */
+
+.auth-main {
+    min-height: calc(100vh - 85px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+
+/* =========================================
+   5. LEFT VISUAL SECTION
+========================================= */
+
+.auth-visual {
+    position: relative;
+    min-height: 750px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 70px 12%;
+    color: #FFF9E8;
+
+    background:
+        linear-gradient(
+            rgba(31, 19, 12, 0.72),
+            rgba(31, 19, 12, 0.82)
+        ),
+        url("https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1400&q=85");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.auth-visual::before {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    border: 1px solid rgba(255, 249, 232, 0.15);
+    border-radius: 50%;
+    top: -180px;
+    right: -170px;
+}
+
+.auth-visual::after {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border: 1px solid rgba(255, 249, 232, 0.12);
+    border-radius: 50%;
+    bottom: -150px;
+    left: -130px;
+}
+
+.auth-visual-content {
+    position: relative;
+    z-index: 1;
+    max-width: 500px;
+    width: 100%;
+}
+
+.auth-visual .eyebrow {
+    color: var(--auth-gold);
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.auth-visual h1 {
+    margin: 25px 0;
+    font-family: "Playfair Display", serif;
+    font-size: clamp(42px, 5vw, 68px);
+    line-height: 1.15;
+    font-weight: 600;
+}
+
+.auth-visual h1 em {
+    display: block;
+    color: var(--auth-gold);
+    font-weight: 500;
+}
+
+.auth-visual p {
+    max-width: 420px;
+    color: rgba(255, 249, 232, 0.8);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.auth-coffee-decoration {
+    margin-top: 45px;
+    font-size: 95px;
+    opacity: 0.9;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+}
+
+.auth-visual-caption {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--auth-gold);
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+
+/* =========================================
+   6. FORM SECTION
+========================================= */
+
+.auth-form-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 8%;
+    background: var(--auth-cream);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 42px;
+    background: var(--auth-white);
+    border: 1px solid var(--auth-border);
+    border-radius: 18px;
+    box-shadow: var(--auth-shadow);
+}
+
+
+/* =========================================
+   7. FORM HEADING
+========================================= */
+
+.auth-heading {
+    margin-bottom: 32px;
+}
+
+.auth-heading .eyebrow {
+    color: var(--auth-caramel);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+.auth-heading h2 {
+    margin: 12px 0 8px;
+    color: var(--auth-espresso);
+    font-family: "Playfair Display", serif;
+    font-size: 36px;
+    font-weight: 600;
+}
+
+.auth-heading p {
+    margin: 0;
+    color: var(--auth-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   8. FORM GROUP
+========================================= */
+
+.form-group {
+    margin-bottom: 21px;
+}
+
+.form-group > label,
+.password-label label {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--auth-espresso);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.form-group input {
+    width: 100%;
+    min-height: 49px;
+    padding: 13px 15px;
+    outline: none;
+    border: 1px solid var(--auth-border);
+    border-radius: 9px;
+    background: var(--auth-cream);
+    color: var(--auth-text);
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.form-group input::placeholder {
+    color: #AA9A83;
+}
+
+.form-group input:focus {
+    border-color: var(--auth-caramel);
+    background: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(197, 138, 53, 0.12);
+}
+
+
+/* =========================================
+   9. PASSWORD
+========================================= */
+
+.password-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.password-label label {
+    margin-bottom: 9px;
+}
+
+.forgot-link {
+    margin-bottom: 9px;
+    color: var(--auth-caramel);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.forgot-link:hover {
+    color: var(--auth-espresso);
+}
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 65px;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 13px;
+    transform: translateY(-50%);
+    padding: 5px;
+    border: none;
+    background: transparent;
+    color: var(--auth-caramel);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.password-toggle:hover {
+    color: var(--auth-espresso);
+}
+
+.form-hint {
+    display: block;
+    margin-top: 7px;
+    color: var(--auth-muted);
+    font-size: 10px;
+}
+
+
+/* =========================================
+   10. REMEMBER ME & TERMS
+========================================= */
+
+.remember-group {
+    margin: 18px 0 23px;
+}
+
+.remember-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--auth-muted);
+    font-size: 11px;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.remember-label input {
+    width: 15px;
+    height: 15px;
+    accent-color: var(--auth-caramel);
+    cursor: pointer;
+}
+
+
+/* =========================================
+   11. SUBMIT BUTTON
+========================================= */
+
+.auth-submit {
+    width: 100%;
+    min-height: 51px;
+    border: none;
+    border-radius: 9px;
+    background: var(--auth-espresso);
+    color: var(--auth-cream);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.auth-submit:hover {
+    background: var(--auth-caramel);
+    color: var(--auth-espresso);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(197, 138, 53, 0.2);
+}
+
+.auth-submit:active {
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   12. DIVIDER
+========================================= */
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 25px 0;
+    color: var(--auth-muted);
+    font-size: 10px;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--auth-border);
+}
+
+
+/* =========================================
+   13. LOGIN / REGISTER LINK
+========================================= */
+
+.auth-switch {
+    text-align: center;
+    color: var(--auth-muted);
+    font-size: 12px;
+}
+
+.auth-switch a {
+    margin-left: 4px;
+    color: var(--auth-caramel);
+    font-weight: 700;
+}
+
+.auth-switch a:hover {
+    color: var(--auth-espresso);
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   14. ALERT MESSAGE
+========================================= */
+
+.auth-alert {
+    margin-bottom: 22px;
+    padding: 13px 15px;
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.auth-alert.error {
+    border: 1px solid #E7B5A8;
+    background: #FFF0EC;
+    color: #9B3829;
+}
+
+.auth-alert.success {
+    border: 1px solid #B9D7B5;
+    background: #EFF8ED;
+    color: #326A39;
+}
+
+
+/* =========================================
+   15. FOOTER NOTE
+========================================= */
+
+.auth-footer-note {
+    margin-top: 30px;
+    color: var(--auth-muted);
+    font-size: 10px;
+    line-height: 1.9;
+    text-align: center;
+}
+
+
+/* =========================================
+   16. DARK MODE
+========================================= */
+
+[data-theme="dark"] .auth-page {
+    --auth-cream: #17130F;
+    --auth-white: #211A14;
+    --auth-text: #F7EDDB;
+    --auth-espresso: #F7EDDB;
+    --auth-muted: #C4AE91;
+    --auth-border: #493725;
+    --auth-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .auth-form-section {
+    background: #17130F;
+}
+
+[data-theme="dark"] .auth-card {
+    background: #211A14;
+}
+
+[data-theme="dark"] .form-group input {
+    background: #292017;
+    color: #F7EDDB;
+    border-color: #493725;
+}
+
+[data-theme="dark"] .form-group input:focus {
+    background: #302419;
+}
+
+[data-theme="dark"] .auth-heading h2,
+[data-theme="dark"] .form-group > label,
+[data-theme="dark"] .password-label label {
+    color: #F7EDDB;
+}
+
+
+/* =========================================
+   17. RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 980px) {
+
+    .auth-main {
+        grid-template-columns: 0.85fr 1.15fr;
+    }
+
+    .auth-visual {
+        padding: 50px 9%;
+    }
+
+    .auth-visual h1 {
+        font-size: 48px;
+    }
+
+    .auth-form-section {
+        padding: 45px 6%;
+    }
+
+    .auth-card {
+        padding: 32px;
+    }
+
+}
+
+
+/* =========================================
+   18. RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 760px) {
+
+    .auth-header {
+        min-height: 75px;
+        padding: 13px 5%;
+    }
+
+    .auth-header .brand-name {
+        font-size: 17px;
+    }
+
+    .auth-header .brand-mark {
+        font-size: 30px;
+    }
+
+    .auth-header .brand-name small {
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+
+    .back-home {
+        font-size: 11px;
+    }
+
+    .auth-main {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .auth-visual {
+        min-height: 300px;
+        padding: 45px 8%;
+    }
+
+    .auth-visual h1 {
+        margin: 15px 0;
+        font-size: 38px;
+    }
+
+    .auth-visual p {
+        font-size: 12px;
+    }
+
+    .auth-coffee-decoration {
+        display: none;
+    }
+
+    .auth-visual-caption {
+        margin-top: 20px;
+        font-size: 8px;
+    }
+
+    .auth-form-section {
+        padding: 35px 5%;
+    }
+
+    .auth-card {
+        max-width: 500px;
+        padding: 28px 22px;
+        border-radius: 13px;
+    }
+
+    .auth-heading h2 {
+        font-size: 30px;
+    }
+
+}
+
+
+/* =========================================
+   19. SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+
+    .auth-header {
+        padding: 12px 4%;
+    }
+
+    .auth-header .brand-name {
+        font-size: 15px;
+    }
+
+    .back-home {
+        font-size: 10px;
+    }
+
+    .auth-card {
+        padding: 24px 17px;
+    }
+
+    .auth-heading h2 {
+        font-size: 27px;
+    }
+
+}
