@@ -1,691 +1,785 @@
 
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="My Coffee Shop - Discover your favorite coffee and enjoy every moment.">
+    <title>My Coffee Shop | Home</title>
 
-    <meta name="description"
-        content="My Coffee Shop - Good coffee, comfort, and community.">
-
-    <meta name="theme-color" content="#f8f5ef">
-
-    <title>Home | My Coffee Shop</title>
-
-    <!-- GOOGLE FONTS -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
-        rel="stylesheet">
-
-    <!-- CSS -->
     <link rel="stylesheet" href="style/style.css">
 
-    <!-- JAVASCRIPT -->
-    <script src="script/script.js" defer></script>
+    <style>
+        :root {
+            --coffee: #6f4e37;
+            --coffee-dark: #3e2b23;
+            --cream: #f8f3eb;
+            --white: #ffffff;
+            --text: #33251f;
+            --muted: #806f64;
+            --card: #ffffff;
+            --border: #e8ded3;
+        }
 
+        body.dark-mode {
+            --cream: #171412;
+            --white: #211c19;
+            --text: #f5ede5;
+            --muted: #c0aea0;
+            --card: #29221e;
+            --border: #44372f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            transition: 0.3s;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            width: 100%;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            color: var(--coffee);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--coffee);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .theme-btn,
+        .menu-btn {
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--text);
+            padding: 9px 12px;
+            border-radius: 8px;
+        }
+
+        .login-btn,
+        .register-btn,
+        .logout-btn,
+        .dashboard-btn {
+            border: none;
+            padding: 10px 16px;
+            border-radius: 7px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .login-btn {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--coffee);
+        }
+
+        .register-btn,
+        .dashboard-btn {
+            background: var(--coffee);
+            color: white;
+        }
+
+        .logout-btn {
+            background: #a94442;
+            color: white;
+        }
+
+        .menu-btn {
+            display: none;
+            font-size: 18px;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 620px;
+            padding: 80px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(30, 19, 13, 0.88),
+                    rgba(30, 19, 13, 0.35)
+                ),
+                url("images/coffee-hero.jpg") center/cover no-repeat;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 580px;
+        }
+
+        .hero-label {
+            color: #e2b98b;
+            font-size: 14px;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 6vw, 65px);
+            line-height: 1.15;
+            margin-bottom: 22px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #eee0d2;
+            margin-bottom: 30px;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            background: #a77b52;
+            color: white;
+            padding: 15px 28px;
+            border-radius: 7px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .hero-btn:hover {
+            background: #805735;
+            transform: translateY(-3px);
+        }
+
+        /* SECTION */
+
+        .section {
+            padding: 80px 7%;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-heading span {
+            color: var(--coffee);
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 2px;
+        }
+
+        .section-heading h2 {
+            font-size: 34px;
+            margin-top: 12px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            margin-top: 12px;
+            line-height: 1.7;
+        }
+
+        /* FEATURES */
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .feature-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .feature-icon {
+            font-size: 38px;
+            margin-bottom: 18px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* ABOUT */
+
+        .about-section {
+            background: var(--white);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 360px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .about-content h2 {
+            font-size: 35px;
+            margin-bottom: 20px;
+        }
+
+        .about-content p {
+            color: var(--muted);
+            line-height: 1.9;
+            margin-bottom: 25px;
+        }
+
+        /* CTA */
+
+        .cta {
+            padding: 75px 7%;
+            text-align: center;
+            background: var(--coffee-dark);
+            color: white;
+        }
+
+        .cta h2 {
+            font-size: 34px;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            color: #e0d0c3;
+            margin-bottom: 25px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #211812;
+            color: white;
+            padding: 45px 7% 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 35px;
+            margin-bottom: 30px;
+        }
+
+        .footer-content h3 {
+            margin-bottom: 15px;
+        }
+
+        .footer-content p,
+        .footer-content a {
+            color: #cbbcaf;
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .copyright {
+            border-top: 1px solid #514239;
+            padding-top: 20px;
+            text-align: center;
+            color: #cbbcaf;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1000px) {
+            .nav-links {
+                gap: 13px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .navbar {
+                padding: 18px 4%;
+            }
+        }
+
+        @media (max-width: 800px) {
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                padding: 25px;
+                flex-direction: column;
+                align-items: flex-start;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-section {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                min-height: 530px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 18px;
+            }
+
+            .nav-actions {
+                gap: 5px;
+            }
+
+            .login-btn,
+            .register-btn,
+            .logout-btn,
+            .dashboard-btn {
+                padding: 8px 10px;
+                font-size: 11px;
+            }
+
+            .section {
+                padding: 60px 6%;
+            }
+
+            .hero {
+                padding: 60px 6%;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <!-- ================================= -->
-    <!-- TOP UTILITY BAR -->
-    <!-- ================================= -->
+    <!-- NAVBAR -->
 
-    <div class="utility-bar">
+    <header class="navbar">
 
-        <div class="container utility-inner">
+        <a href="index.html" class="logo">
+            My Coffee Shop
+        </a>
 
-            <div class="location-line">
-                <span>⌖</span>
-                Jl. Coffee No. 08, Surabaya, Indonesia
+        <nav>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="product.html">Product</a></li>
+                <li><a href="promo.html">Promo</a></li>
+                <li><a href="manfaat.html">Manfaat</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="us.html">Us</a></li>
+            </ul>
+        </nav>
+
+        <div class="nav-actions">
+
+            <button class="theme-btn" id="themeToggle"
+                aria-label="Toggle dark mode">
+                ☾
+            </button>
+
+            <!-- Guest: Login dan Register -->
+            <div id="guestMenu">
+                <a href="login.html">
+                    <button class="login-btn">Login</button>
+                </a>
+
+                <a href="register.html">
+                    <button class="register-btn">Register</button>
+                </a>
             </div>
 
-            <div class="utility-links">
+            <!-- User yang sudah login -->
+            <div id="userMenu" hidden>
+                <span id="welcomeUser"></span>
 
-                <a href="about.html">Our Story</a>
-
-                <a href="us.html">Visit Us</a>
-
-                <a href="mailto:hello@mycoffeeshop.id">
-                    hello@mycoffeeshop.id
+                <a href="admin/dashboard.php"
+                    id="adminDashboard" hidden>
+                    <button class="dashboard-btn">Dashboard</button>
                 </a>
 
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- ================================= -->
-    <!-- HEADER / NAVIGATION -->
-    <!-- ================================= -->
-
-    <header class="site-header">
-
-        <div class="container header-inner">
-
-            <!-- LOGO -->
-
-            <a href="index.html" class="brand">
-
-                <span class="brand-mark">☼</span>
-
-                <span class="brand-name">
-
-                    My Coffee Shop
-
-                    <small>
-                        COFFEE · COMFORT · COMMUNITY
-                    </small>
-
-                </span>
-
-            </a>
-
-
-            <!-- NAVIGATION -->
-
-            <nav class="main-nav" data-main-nav>
-
-                <a href="index.html" aria-current="page">
-                    Home
-                </a>
-
-                <a href="product.html">
-                    Product
-                </a>
-
-                <a href="promo.html">
-                    Promo
-                </a>
-
-                <a href="manfaat.html">
-                    Manfaat
-                </a>
-
-                <a href="about.html">
-                    About
-                </a>
-
-                <a href="us.html">
-                    Us
-                </a>
-
-            </nav>
-
-
-            <!-- HEADER ACTIONS -->
-
-            <div class="header-actions">
-
-                <!-- DARK / LIGHT MODE -->
-
-                <button
-                    class="theme-toggle"
-                    type="button"
-                    data-theme-toggle
-                    aria-label="Switch color theme">
-
-                    ☾
-
+                <button class="logout-btn" id="logoutButton">
+                    Logout
                 </button>
-
-
-                <!-- MOBILE MENU -->
-
-                <button
-                    class="menu-toggle"
-                    type="button"
-                    data-menu-toggle
-                    aria-label="Open navigation"
-                    aria-expanded="false">
-
-                    ☰
-
-                </button>
-
             </div>
+
+            <button class="menu-btn" id="menuToggle"
+                aria-label="Open navigation">
+                ☰
+            </button>
 
         </div>
 
     </header>
 
 
-    <!-- ================================= -->
-    <!-- MAIN CONTENT -->
-    <!-- ================================= -->
+    <!-- HERO -->
 
-    <main>
+    <section class="hero">
 
+        <div class="hero-content">
 
-        <!-- ================================= -->
-        <!-- HERO SECTION -->
-        <!-- ================================= -->
-
-        <section class="hero">
-
-            <div class="container hero-content">
-
-                <div class="eyebrow">
-                    FRESHLY BREWED, THOUGHTFULLY SERVED
-                </div>
-
-                <h1>
-                    A Little Coffee,<br>
-                    A Lot of Comfort.
-                </h1>
-
-                <p>
-                    Find your favorite cup, slow down for a moment,
-                    and make room for good conversations.
-                    Welcome to your everyday coffee corner.
-                </p>
-
-                <a href="product.html" class="btn">
-                    Explore Our Coffee →
-                </a>
-
+            <div class="hero-label">
+                Welcome to My Coffee Shop
             </div>
 
-        </section>
-
-
-        <!-- ================================= -->
-        <!-- ABOUT INTRODUCTION -->
-        <!-- ================================= -->
-
-        <section class="section">
-
-            <div class="container split">
-
-                <div class="photo-frame">
-
-                    <img
-                        src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1100&q=85"
-                        alt="Coffee being prepared by a barista"
-                        loading="lazy">
-
-                </div>
-
-
-                <div class="copy">
-
-                    <div class="eyebrow">
-                        A STORY IN EVERY CUP
-                    </div>
-
-                    <h2>
-                        More Than Just<br>
-                        Your Daily Coffee.
-                    </h2>
-
-                    <p>
-                        My Coffee Shop was created for the little
-                        pauses that make a day better.
-
-                        We bring together carefully selected coffee
-                        beans, welcoming spaces, and simple moments
-                        worth remembering.
-                    </p>
-
-                    <p>
-                        Whether you need a quiet morning or a place
-                        to catch up with friends, there's always
-                        a seat waiting for you.
-                    </p>
-
-                    <a href="about.html" class="text-link">
-                        Discover Our Story →
-                    </a>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- ================================= -->
-        <!-- PRODUCT GALLERY -->
-        <!-- ================================= -->
-
-        <section class="section gallery-section">
-
-            <div class="container">
-
-                <div class="section-heading">
-
-                    <div class="eyebrow">
-                        A FEW HOUSE FAVORITES
-                    </div>
-
-                    <h2>
-                        Made for Your Coffee Moments
-                    </h2>
-
-                    <p>
-                        Explore a selection of drinks made with care,
-                        from familiar classics to cozy signatures.
-                    </p>
-
-                </div>
-
-
-                <!-- PRODUCT CAROUSEL -->
-
-                <div class="carousel" data-carousel>
-
-                    <div class="carousel-track">
-
-
-                        <!-- PRODUCT 1 -->
-
-                        <article class="product-card">
-
-                            <img
-                                src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=85"
-                                alt="Classic espresso"
-                                loading="lazy">
-
-                            <div class="card-body">
-
-                                <h3>
-                                    Classic Espresso
-                                </h3>
-
-                                <p>
-                                    Bold, balanced, and beautifully simple.
-                                </p>
-
-                                <div class="card-meta">
-
-                                    <span class="price">
-                                        Rp 22.000
-                                    </span>
-
-                                    <a href="product.html" class="text-link">
-                                        Details →
-                                    </a>
-
-                                </div>
-
-                            </div>
-
-                        </article>
-
-
-                        <!-- PRODUCT 2 -->
-
-                        <article class="product-card">
-
-                            <img
-                                src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=85"
-                                alt="Iced latte"
-                                loading="lazy">
-
-                            <div class="card-body">
-
-                                <h3>
-                                    Iced Latte
-                                </h3>
-
-                                <p>
-                                    Smooth espresso with chilled milk.
-                                </p>
-
-                                <div class="card-meta">
-
-                                    <span class="price">
-                                        Rp 28.000
-                                    </span>
-
-                                    <a href="product.html" class="text-link">
-                                        Details →
-                                    </a>
-
-                                </div>
-
-                            </div>
-
-                        </article>
-
-
-                        <!-- PRODUCT 3 -->
-
-                        <article class="product-card">
-
-                            <img
-                                src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=900&q=85"
-                                alt="Cappuccino"
-                                loading="lazy">
-
-                            <div class="card-body">
-
-                                <h3>
-                                    Velvet Cappuccino
-                                </h3>
-
-                                <p>
-                                    Espresso, steamed milk, and soft foam.
-                                </p>
-
-                                <div class="card-meta">
-
-                                    <span class="price">
-                                        Rp 27.000
-                                    </span>
-
-                                    <a href="product.html" class="text-link">
-                                        Details →
-                                    </a>
-
-                                </div>
-
-                            </div>
-
-                        </article>
-
-
-                        <!-- PRODUCT 4 -->
-
-                        <article class="product-card">
-
-                            <img
-                                src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=900&q=85"
-                                alt="Pour over coffee"
-                                loading="lazy">
-
-                            <div class="card-body">
-
-                                <h3>
-                                    Slow Pour Over
-                                </h3>
-
-                                <p>
-                                    Aromatic coffee, brewed one cup at a time.
-                                </p>
-
-                                <div class="card-meta">
-
-                                    <span class="price">
-                                        Rp 30.000
-                                    </span>
-
-                                    <a href="product.html" class="text-link">
-                                        Details →
-                                    </a>
-
-                                </div>
-
-                            </div>
-
-                        </article>
-
-
-                    </div>
-
-
-                    <!-- CAROUSEL CONTROLS -->
-
-                    <div class="carousel-controls">
-
-                        <button
-                            class="arrow"
-                            type="button"
-                            data-carousel-prev
-                            aria-label="Previous products">
-
-                            ‹
-
-                        </button>
-
-                        <button
-                            class="arrow"
-                            type="button"
-                            data-carousel-next
-                            aria-label="Next products">
-
-                            ›
-
-                        </button>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- ================================= -->
-        <!-- BENEFITS / FEATURES -->
-        <!-- ================================= -->
-
-        <section class="section">
-
-            <div class="container">
-
-                <div class="section-heading">
-
-                    <div class="eyebrow">
-                        THE LITTLE THINGS MATTER
-                    </div>
-
-                    <h2>
-                        Why Make Us Your Coffee Stop?
-                    </h2>
-
-                    <p>
-                        Good coffee starts with good choices
-                        and a place that feels right.
-                    </p>
-
-                </div>
-
-
-                <div class="feature-grid">
-
-
-                    <!-- FEATURE 1 -->
-
-                    <article class="feature-card">
-
-                        <div class="feature-icon">
-                            ✦
-                        </div>
-
-                        <h3>
-                            Selected Beans
-                        </h3>
-
-                        <p>
-                            We choose quality beans for a cup
-                            with character, aroma, and balance.
-                        </p>
-
-                    </article>
-
-
-                    <!-- FEATURE 2 -->
-
-                    <article class="feature-card">
-
-                        <div class="feature-icon">
-                            ♨
-                        </div>
-
-                        <h3>
-                            Made Fresh
-                        </h3>
-
-                        <p>
-                            Every drink is prepared when you order,
-                            with attention to every detail.
-                        </p>
-
-                    </article>
-
-
-                    <!-- FEATURE 3 -->
-
-                    <article class="feature-card">
-
-                        <div class="feature-icon">
-                            ♡
-                        </div>
-
-                        <h3>
-                            Welcoming Space
-                        </h3>
-
-                        <p>
-                            A comfortable corner for catching up,
-                            working, or taking a pause.
-                        </p>
-
-                    </article>
-
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- ================================= -->
-        <!-- PROMOTION / QUOTE BANNER -->
-        <!-- ================================= -->
-
-        <section class="quote-band">
-
-            <div class="eyebrow">
-                YOUR EVERYDAY COFFEE CORNER
-            </div>
-
-            <h2>
-                Good Coffee. Better Company.
-            </h2>
+            <h1>
+                Every Cup Has
+                Its Own Story.
+            </h1>
 
             <p>
-                Come as you are, stay for a while,
-                and let us make your day a little warmer.
+                Discover your favorite coffee and enjoy
+                every moment with our carefully selected
+                coffee collections.
+                Make every day a little more special.
             </p>
 
-        </section>
+            <a href="product.html" class="hero-btn">
+                Explore Our Coffee
+            </a>
+
+        </div>
+
+    </section>
 
 
-        <!-- ================================= -->
-        <!-- CONTACT SECTION -->
-        <!-- ================================= -->
+    <!-- FEATURES -->
 
-        <section class="section">
+    <section class="section">
 
-            <div class="container">
+        <div class="section-heading">
 
-                <div class="section-heading">
+            <span>Why Choose Us</span>
 
-                    <div class="eyebrow">
-                        COME VISIT US
-                    </div>
+            <h2>Experience Better Coffee</h2>
 
-                    <h2>
-                        Your Coffee Corner Awaits.
-                    </h2>
+            <p>
+                More than just coffee, we bring you
+                comfort, quality, and memorable moments.
+            </p>
 
-                    <p>
-                        We'd love to welcome you.
-                        Come and enjoy your favorite coffee with us.
-                    </p>
+        </div>
 
-                    <br>
+        <div class="feature-grid">
 
-                    <a href="us.html" class="btn">
-                        Find Our Location →
-                    </a>
+            <div class="feature-card">
+                <div class="feature-icon">☕</div>
 
-                </div>
+                <h3>Quality Coffee</h3>
+
+                <p>
+                    Enjoy carefully selected coffee
+                    with rich flavor and satisfying aroma.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">♡</div>
+
+                <h3>Made With Care</h3>
+
+                <p>
+                    Every cup is prepared with attention
+                    to quality and customer satisfaction.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">✦</div>
+
+                <h3>Special Experience</h3>
+
+                <p>
+                    Find your favorite drink and make
+                    every coffee break meaningful.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+
+    <section class="section about-section">
+
+        <div>
+            <img
+                src="images/coffee-about.jpg"
+                alt="Freshly brewed coffee"
+                class="about-image"
+                onerror="this.style.display='none'"
+            >
+        </div>
+
+        <div class="about-content">
+
+            <div class="section-heading"
+                style="text-align:left; margin-bottom:20px;">
+
+                <span>Our Story</span>
 
             </div>
 
-        </section>
+            <h2>More Than Just A Cup Of Coffee</h2>
+
+            <p>
+                My Coffee Shop was created to bring
+                coffee lovers a comfortable place to
+                discover and enjoy their favorite drinks.
+                We believe every cup has a story and
+                every moment deserves something special.
+            </p>
+
+            <a href="about.html" class="hero-btn">
+                Learn More
+            </a>
+
+        </div>
+
+    </section>
 
 
-    </main>
+    <!-- CTA -->
+
+    <section class="cta">
+
+        <h2>Find Your Perfect Coffee</h2>
+
+        <p>
+            Explore our collection and discover
+            the coffee that matches your taste.
+        </p>
+
+        <a href="product.html" class="hero-btn">
+            View Products
+        </a>
+
+    </section>
 
 
-    <!-- ================================= -->
     <!-- FOOTER -->
-    <!-- ================================= -->
 
-    <footer class="site-footer">
+    <footer>
 
-        <div class="container footer-inner">
-
-
-            <!-- FOOTER BRAND -->
+        <div class="footer-content">
 
             <div>
-
-                <a href="index.html" class="footer-brand">
-                    My Coffee Shop
-                </a>
+                <h3>My Coffee Shop</h3>
 
                 <p>
-                    Good coffee, made for good moments.
+                    Your everyday coffee companion.
+                    Discover quality coffee and enjoy
+                    every moment with us.
                 </p>
-
             </div>
 
+            <div>
+                <h3>Quick Links</h3>
 
-            <!-- FOOTER NAVIGATION -->
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="product.html">Product</a></li>
+                    <li><a href="promo.html">Promo</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </div>
 
-            <nav class="footer-nav">
+            <div>
+                <h3>Account</h3>
 
-                <a href="index.html">
-                    Home
-                </a>
+                <ul class="footer-links">
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="register.html">Register</a></li>
+                </ul>
+            </div>
 
-                <a href="product.html">
-                    Product
-                </a>
+        </div>
 
-                <a href="promo.html">
-                    Promo
-                </a>
-
-                <a href="manfaat.html">
-                    Manfaat
-                </a>
-
-                <a href="about.html">
-                    About
-                </a>
-
-                <a href="us.html">
-                    Us
-                </a>
-
-            </nav>
-
-
-            <!-- COPYRIGHT -->
-
-            <p>
-                © <span data-footer-year>2026</span> My Coffee Shop
-            </p>
-
-
+        <div class="copyright">
+            © <span id="currentYear"></span>
+            My Coffee Shop. All Rights Reserved.
         </div>
 
     </footer>
 
 
-</body>
+    <!-- JAVASCRIPT -->
 
+    <script src="script/script.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            // MOBILE NAVIGATION
+
+            const menuToggle =
+                document.getElementById("menuToggle");
+
+            const navLinks =
+                document.getElementById("navLinks");
+
+            menuToggle.addEventListener("click", function () {
+                navLinks.classList.toggle("show");
+            });
+
+
+            // DARK MODE
+
+            const themeToggle =
+                document.getElementById("themeToggle");
+
+            const savedTheme =
+                localStorage.getItem("coffeeShopTheme");
+
+            if (savedTheme === "dark") {
+                document.body.classList.add("dark-mode");
+                themeToggle.textContent = "☀";
+            }
+
+            themeToggle.addEventListener("click", function () {
+
+                document.body.classList.toggle("dark-mode");
+
+                const isDark =
+                    document.body.classList.contains("dark-mode");
+
+                localStorage.setItem(
+                    "coffeeShopTheme",
+                    isDark ? "dark" : "light"
+                );
+
+                themeToggle.textContent =
+                    isDark ? "☀" : "☾";
+
+            });
+
+
+            // FOOTER YEAR
+
+            document.getElementById("currentYear")
+                .textContent = new Date().getFullYear();
+
+
+            // AUTHENTICATION DISPLAY
+            // Demo only: replace with PHP session endpoint
+            // when backend integration is ready.
+
+            const guestMenu =
+                document.getElementById("guestMenu");
+
+            const userMenu =
+                document.getElementById("userMenu");
+
+            const welcomeUser =
+                document.getElementById("welcomeUser");
+
+            const adminDashboard =
+                document.getElementById("adminDashboard");
+
+            const logoutButton =
+                document.getElementById("logoutButton");
+
+            // Default visitor is Guest.
+            // Do not use localStorage role as real authorization.
+
+            guestMenu.hidden = false;
+            userMenu.hidden = true;
+
+            logoutButton.addEventListener("click", function () {
+                window.location.href = "auth/logout.php";
+            });
+
+        });
+    </script>
+
+</body>
 </html>
