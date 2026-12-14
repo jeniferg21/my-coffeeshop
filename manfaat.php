@@ -1,4 +1,11 @@
 
+<?php
+session_start();
+
+$isLoggedIn = isset($_SESSION['user_id']);
+$userName = $_SESSION['user_name'] ?? '';
+$userRole = $_SESSION['role'] ?? 'guest';
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -34,8 +41,8 @@
             </div>
 
             <div class="utility-links">
-                <a href="about.html">Our Story</a>
-                <a href="us.html">Visit Us</a>
+                <a href="about.php">Our Story</a>
+                <a href="us.php">Visit Us</a>
                 <a href="mailto:hello@mycoffeeshop.id">
                     hello@mycoffeeshop.id
                 </a>
@@ -49,7 +56,7 @@
     <header class="site-header">
         <div class="container header-inner">
 
-            <a href="index.html" class="brand">
+            <a href="index.php" class="brand">
                 <span class="brand-mark">☼</span>
 
                 <span class="brand-name">
@@ -59,15 +66,35 @@
             </a>
 
             <nav class="main-nav" data-main-nav>
-                <a href="index.html">Home</a>
-                <a href="product.html">Product</a>
-                <a href="promo.html">Promo</a>
-                <a href="manfaat.html" aria-current="page">Manfaat</a>
-                <a href="about.html">About</a>
-                <a href="us.html">Us</a>
+                <a href="index.php">Home</a>
+                <a href="product.php">Product</a>
+                <a href="promo.php">Promo</a>
+                <a href="manfaat.php" aria-current="page">Manfaat</a>
+                <a href="about.php">About</a>
+                <a href="us.php">Us</a>
+                <a href="login.php">Login</a>
+                <a href="register.php">Register</a>
+
+                <?php if ($isLoggedIn): ?>
+                    <a href="auth/logout.php">Logout</a>
+                <?php endif; ?>
             </nav>
 
             <div class="header-actions">
+
+                <?php if ($isLoggedIn): ?>
+                    <span>
+                        Welcome,
+                        <?= htmlspecialchars($userName, ENT_QUOTES, 'UTF-8'); ?>
+                    </span>
+
+                    <?php if ($userRole === 'admin'): ?>
+                        <a href="admin/dashboard.php">Admin Dashboard</a>
+                    <?php else: ?>
+                        <a href="guest/dashboard.php">My Account</a>
+                    <?php endif; ?>
+
+                <?php endif; ?>
 
                 <button class="theme-toggle"
                     type="button"
@@ -94,9 +121,7 @@
 
         <!-- HERO -->
         <section class="page-hero benefits-hero">
-
             <div class="container">
-
                 <div class="eyebrow">
                     MORE THAN JUST A CUP
                 </div>
@@ -108,19 +133,15 @@
                     daily routine, from its natural compounds
                     to the little moments of comfort it brings.
                 </p>
-
             </div>
-
         </section>
 
 
         <!-- INTRODUCTION -->
         <section class="section">
-
             <div class="container benefits-intro">
 
                 <div class="section-heading">
-
                     <div class="eyebrow">
                         A LITTLE KNOWLEDGE
                     </div>
@@ -134,11 +155,9 @@
                         It is a combination of aroma, flavor,
                         craftsmanship, and moments worth enjoying.
                     </p>
-
                 </div>
 
                 <div class="benefits-feature-image">
-
                     <img
                         src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1400&q=85"
                         alt="Freshly brewed coffee">
@@ -147,21 +166,17 @@
                         <span>01 / THE COFFEE EXPERIENCE</span>
                         <h3>Every cup tells a story.</h3>
                     </div>
-
                 </div>
 
             </div>
-
         </section>
 
 
         <!-- COFFEE BENEFITS -->
         <section class="section benefits-main">
-
             <div class="container">
 
                 <div class="section-heading">
-
                     <div class="eyebrow">
                         SMALL SIP, BIG EXPERIENCE
                     </div>
@@ -175,7 +190,6 @@
                         can offer several benefits as part
                         of a balanced lifestyle.
                     </p>
-
                 </div>
 
 
@@ -183,94 +197,69 @@
 
                     <!-- BENEFIT 1 -->
                     <article class="benefit-card">
-
                         <div class="benefit-icon">☕</div>
-
                         <span class="benefit-number">01</span>
-
                         <h3>Boosts Alertness</h3>
-
                         <p>
                             Caffeine can help increase alertness
                             and temporarily reduce feelings
                             of tiredness.
                         </p>
-
                     </article>
 
 
                     <!-- BENEFIT 2 -->
                     <article class="benefit-card">
-
                         <div class="benefit-icon">✦</div>
-
                         <span class="benefit-number">02</span>
-
                         <h3>Contains Antioxidants</h3>
-
                         <p>
                             Coffee naturally contains antioxidant
                             compounds, including polyphenols,
                             that help protect cells from oxidative stress.
                         </p>
-
                     </article>
 
 
                     <!-- BENEFIT 3 -->
                     <article class="benefit-card">
-
                         <div class="benefit-icon">◷</div>
-
                         <span class="benefit-number">03</span>
-
                         <h3>Supports Focus</h3>
-
                         <p>
                             Caffeine may temporarily improve
                             concentration and attention
                             during daily activities.
                         </p>
-
                     </article>
 
 
                     <!-- BENEFIT 4 -->
                     <article class="benefit-card">
-
                         <div class="benefit-icon">♡</div>
-
                         <span class="benefit-number">04</span>
-
                         <h3>Enjoyable Daily Ritual</h3>
-
                         <p>
                             Taking a mindful coffee break
                             can create an enjoyable moment
                             in a busy day.
                         </p>
-
                     </article>
-
 
                 </div>
 
             </div>
-
         </section>
 
 
         <!-- INGREDIENTS -->
         <section class="ingredients-section">
-
             <div class="container ingredients-inner">
 
                 <div class="ingredients-image">
-
                     <img
                         src="https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format&fit=crop&w=1000&q=85"
                         alt="Coffee beans">
-
                 </div>
 
                 <div class="ingredients-content">
@@ -328,17 +317,14 @@
                 </div>
 
             </div>
-
         </section>
 
 
         <!-- NON COFFEE -->
         <section class="section">
-
             <div class="container">
 
                 <div class="section-heading">
-
                     <div class="eyebrow">
                         SOMETHING FOR EVERYONE
                     </div>
@@ -351,14 +337,12 @@
                         No worries! We also have refreshing
                         non-coffee options for different tastes.
                     </p>
-
                 </div>
 
 
                 <div class="alternative-grid">
 
                     <article class="alternative-card">
-
                         <img
                             src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=800&q=85"
                             alt="Matcha drink">
@@ -371,12 +355,10 @@
                                 with an earthy and smooth flavor.
                             </p>
                         </div>
-
                     </article>
 
 
                     <article class="alternative-card">
-
                         <img
                             src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=800&q=85"
                             alt="Refreshing iced tea">
@@ -389,12 +371,10 @@
                                 for a lighter drink experience.
                             </p>
                         </div>
-
                     </article>
 
 
                     <article class="alternative-card">
-
                         <img
                             src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=800&q=85"
                             alt="Fruit tea">
@@ -407,19 +387,16 @@
                                 a refreshing everyday moment.
                             </p>
                         </div>
-
                     </article>
 
                 </div>
 
             </div>
-
         </section>
 
 
         <!-- RESPONSIBLE COFFEE -->
         <section class="responsible-section">
-
             <div class="container responsible-content">
 
                 <div class="eyebrow">
@@ -457,22 +434,19 @@
 
                 </div>
 
-                <a href="product.html" class="btn">
+                <a href="product.php" class="btn">
                     Explore Our Drinks →
                 </a>
 
             </div>
-
         </section>
 
 
         <!-- CTA -->
         <section class="section">
-
             <div class="container">
 
                 <div class="section-heading">
-
                     <div class="eyebrow">
                         YOUR COFFEE JOURNEY STARTS HERE
                     </div>
@@ -488,14 +462,12 @@
 
                     <br>
 
-                    <a href="product.html" class="btn">
+                    <a href="product.php" class="btn">
                         Explore Our Products →
                     </a>
-
                 </div>
 
             </div>
-
         </section>
 
     </main>
@@ -503,11 +475,10 @@
 
     <!-- FOOTER -->
     <footer class="site-footer">
-
         <div class="container footer-inner">
 
             <div>
-                <a href="index.html" class="footer-brand">
+                <a href="index.php" class="footer-brand">
                     My Coffee Shop
                 </a>
 
@@ -517,12 +488,12 @@
             </div>
 
             <nav class="footer-nav">
-                <a href="index.html">Home</a>
-                <a href="product.html">Product</a>
-                <a href="promo.html">Promo</a>
-                <a href="manfaat.html">Manfaat</a>
-                <a href="about.html">About</a>
-                <a href="us.html">Us</a>
+                <a href="index.php">Home</a>
+                <a href="product.php">Product</a>
+                <a href="promo.php">Promo</a>
+                <a href="manfaat.php">Manfaat</a>
+                <a href="about.php">About</a>
+                <a href="us.php">Us</a>
             </nav>
 
             <p>
@@ -530,7 +501,6 @@
             </p>
 
         </div>
-
     </footer>
 
 </body>

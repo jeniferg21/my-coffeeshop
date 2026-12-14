@@ -1,4 +1,12 @@
 
+<?php
+session_start();
+
+$isLoggedIn = isset($_SESSION['user_id']);
+$userName = $_SESSION['user_name'] ?? 'Guest';
+$userRole = $_SESSION['role'] ?? 'guest';
+?>
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -442,18 +450,18 @@
 
     <header class="navbar">
 
-        <a href="index.html" class="logo">
+        <a href="index.php" class="logo">
             My Coffee Shop
         </a>
 
         <nav>
             <ul class="nav-links" id="navLinks">
-                <li><a href="index.html" class="active">Home</a></li>
-                <li><a href="product.html">Product</a></li>
-                <li><a href="promo.html">Promo</a></li>
-                <li><a href="manfaat.html">Manfaat</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="us.html">Us</a></li>
+                <li><a href="index.php" class="active">Home</a></li>
+                <li><a href="product.php">Product</a></li>
+                <li><a href="promo.php">Promo</a></li>
+                <li><a href="manfaat.php">Manfaat</a></li>
+                <li><a href="about.php">About</a></li>
+                <li><a href="us.php">Us</a></li>
             </ul>
         </nav>
 
@@ -464,30 +472,49 @@
                 ☾
             </button>
 
-            <!-- Guest: Login dan Register -->
-            <div id="guestMenu">
-                <a href="login.html">
-                    <button class="login-btn">Login</button>
-                </a>
+            <?php if (!$isLoggedIn): ?>
 
-                <a href="register.html">
-                    <button class="register-btn">Register</button>
-                </a>
-            </div>
+                <!-- GUEST -->
 
-            <!-- User yang sudah login -->
-            <div id="userMenu" hidden>
-                <span id="welcomeUser"></span>
+                <div id="guestMenu">
+                    <a href="login.php">
+                        <button class="login-btn">Login</button>
+                    </a>
 
-                <a href="admin/dashboard.php"
-                    id="adminDashboard" hidden>
-                    <button class="dashboard-btn">Dashboard</button>
-                </a>
+                    <a href="register.php">
+                        <button class="register-btn">Register</button>
+                    </a>
+                </div>
 
-                <button class="logout-btn" id="logoutButton">
-                    Logout
-                </button>
-            </div>
+            <?php else: ?>
+
+                <!-- USER LOGIN -->
+
+                <div id="userMenu">
+
+                    <span id="welcomeUser">
+                        Welcome, <?= htmlspecialchars($userName, ENT_QUOTES, 'UTF-8') ?>
+                    </span>
+
+                    <?php if ($userRole === 'admin'): ?>
+
+                        <a href="admin/dashboard.php">
+                            <button class="dashboard-btn">
+                                Dashboard
+                            </button>
+                        </a>
+
+                    <?php endif; ?>
+
+                    <a href="auth/logout.php">
+                        <button class="logout-btn">
+                            Logout
+                        </button>
+                    </a>
+
+                </div>
+
+            <?php endif; ?>
 
             <button class="menu-btn" id="menuToggle"
                 aria-label="Open navigation">
@@ -521,7 +548,7 @@
                 Make every day a little more special.
             </p>
 
-            <a href="product.html" class="hero-btn">
+            <a href="product.php" class="hero-btn">
                 Explore Our Coffee
             </a>
 
@@ -619,7 +646,7 @@
                 every moment deserves something special.
             </p>
 
-            <a href="about.html" class="hero-btn">
+            <a href="about.php" class="hero-btn">
                 Learn More
             </a>
 
@@ -639,7 +666,7 @@
             the coffee that matches your taste.
         </p>
 
-        <a href="product.html" class="hero-btn">
+        <a href="product.php" class="hero-btn">
             View Products
         </a>
 
@@ -666,10 +693,10 @@
                 <h3>Quick Links</h3>
 
                 <ul class="footer-links">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="product.html">Product</a></li>
-                    <li><a href="promo.html">Promo</a></li>
-                    <li><a href="about.html">About</a></li>
+                    <li><a href="index.php">Home</a></li>
+                    <li><a href="product.php">Product</a></li>
+                    <li><a href="promo.php">Promo</a></li>
+                    <li><a href="about.php">About</a></li>
                 </ul>
             </div>
 
@@ -677,8 +704,14 @@
                 <h3>Account</h3>
 
                 <ul class="footer-links">
-                    <li><a href="login.html">Login</a></li>
-                    <li><a href="register.html">Register</a></li>
+                    <?php if (!$isLoggedIn): ?>
+                        <li><a href="login.php">Login</a></li>
+                        <li><a href="register.php">Register</a></li>
+                    <?php else: ?>
+                        <li>
+                            <a href="auth/logout.php">Logout</a>
+                        </li>
+                    <?php endif; ?>
                 </ul>
             </div>
 
@@ -747,36 +780,6 @@
 
             document.getElementById("currentYear")
                 .textContent = new Date().getFullYear();
-
-
-            // AUTHENTICATION DISPLAY
-            // Demo only: replace with PHP session endpoint
-            // when backend integration is ready.
-
-            const guestMenu =
-                document.getElementById("guestMenu");
-
-            const userMenu =
-                document.getElementById("userMenu");
-
-            const welcomeUser =
-                document.getElementById("welcomeUser");
-
-            const adminDashboard =
-                document.getElementById("adminDashboard");
-
-            const logoutButton =
-                document.getElementById("logoutButton");
-
-            // Default visitor is Guest.
-            // Do not use localStorage role as real authorization.
-
-            guestMenu.hidden = false;
-            userMenu.hidden = true;
-
-            logoutButton.addEventListener("click", function () {
-                window.location.href = "auth/logout.php";
-            });
 
         });
     </script>

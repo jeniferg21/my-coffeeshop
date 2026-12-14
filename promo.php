@@ -1,4 +1,12 @@
 
+<?php
+session_start();
+
+$isLoggedIn = isset($_SESSION['user_id']);
+$userName = $_SESSION['user_name'] ?? '';
+$userRole = $_SESSION['role'] ?? 'guest';
+?>
+
 <!DOCTYPE html>
 <html lang="id">
 
@@ -45,9 +53,9 @@
 
             <div class="utility-links">
 
-                <a href="about.html">Our Story</a>
+                <a href="about.php">Our Story</a>
 
-                <a href="us.html">Visit Us</a>
+                <a href="us.php">Visit Us</a>
 
                 <a href="mailto:hello@mycoffeeshop.id">
                     hello@mycoffeeshop.id
@@ -68,7 +76,7 @@
 
         <div class="container header-inner">
 
-            <a href="index.html" class="brand">
+            <a href="index.php" class="brand">
 
                 <span class="brand-mark">☼</span>
 
@@ -87,17 +95,17 @@
 
             <nav class="main-nav" data-main-nav>
 
-                <a href="index.html">Home</a>
+                <a href="index.php">Home</a>
 
-                <a href="product.html">Product</a>
+                <a href="product.php">Product</a>
 
-                <a href="promo.html" aria-current="page">Promo</a>
+                <a href="promo.php" aria-current="page">Promo</a>
 
-                <a href="manfaat.html">Manfaat</a>
+                <a href="manfaat.php">Manfaat</a>
 
-                <a href="about.html">About</a>
+                <a href="about.php">About</a>
 
-                <a href="us.html">Us</a>
+                <a href="us.php">Us</a>
 
             </nav>
 
@@ -125,6 +133,34 @@
                     ☰
 
                 </button>
+
+
+                <?php if (!$isLoggedIn): ?>
+
+                    <a href="login.php">Login</a>
+
+                    <a href="register.php">Register</a>
+
+                <?php else: ?>
+
+                    <span>
+                        Welcome,
+                        <?= htmlspecialchars($userName, ENT_QUOTES, 'UTF-8') ?>
+                    </span>
+
+                    <?php if ($userRole === 'admin'): ?>
+
+                        <a href="admin/dashboard.php">
+                            Dashboard
+                        </a>
+
+                    <?php endif; ?>
+
+                    <a href="auth/logout.php">
+                        Logout
+                    </a>
+
+                <?php endif; ?>
 
             </div>
 
@@ -205,7 +241,7 @@
 
                         </div>
 
-                        <a href="product.html" class="btn">
+                        <a href="product.php" class="btn">
                             Explore Holiday Menu →
                         </a>
 
@@ -381,7 +417,7 @@
 
                                 <span>Every Weekend</span>
 
-                                <a href="product.html" class="text-link">
+                                <a href="product.php" class="text-link">
                                     View Menu →
                                 </a>
 
@@ -420,7 +456,7 @@
 
                                 <span>08:00 AM – 11:00 AM</span>
 
-                                <a href="product.html" class="text-link">
+                                <a href="product.php" class="text-link">
                                     View Menu →
                                 </a>
 
@@ -459,7 +495,7 @@
 
                                 <span>Every Friday</span>
 
-                                <a href="product.html" class="text-link">
+                                <a href="product.php" class="text-link">
                                     View Menu →
                                 </a>
 
@@ -530,7 +566,7 @@
                     </ul>
 
 
-                    <a href="product.html" class="btn">
+                    <a href="product.php" class="btn">
                         Discover Our Menu →
                     </a>
 
@@ -570,7 +606,7 @@
                 </div>
 
 
-                <a href="us.html" class="text-link">
+                <a href="us.php" class="text-link">
                     Contact Us →
                 </a>
 
@@ -600,7 +636,7 @@
 
             <br>
 
-            <a href="us.html" class="btn">
+            <a href="us.php" class="btn">
                 Visit Our Coffee Shop →
             </a>
 
@@ -620,7 +656,7 @@
 
             <div>
 
-                <a href="index.html" class="footer-brand">
+                <a href="index.php" class="footer-brand">
                     My Coffee Shop
                 </a>
 
@@ -633,17 +669,17 @@
 
             <nav class="footer-nav">
 
-                <a href="index.html">Home</a>
+                <a href="index.php">Home</a>
 
-                <a href="product.html">Product</a>
+                <a href="product.php">Product</a>
 
-                <a href="promo.html">Promo</a>
+                <a href="promo.php">Promo</a>
 
-                <a href="manfaat.html">Manfaat</a>
+                <a href="manfaat.php">Manfaat</a>
 
-                <a href="about.html">About</a>
+                <a href="about.php">About</a>
 
-                <a href="us.html">Us</a>
+                <a href="us.php">Us</a>
 
             </nav>
 

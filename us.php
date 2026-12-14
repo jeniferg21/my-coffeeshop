@@ -1,4 +1,11 @@
 
+<?php
+session_start();
+
+$isLoggedIn = isset($_SESSION['user_id']);
+$userName = $_SESSION['user_name'] ?? '';
+$userRole = $_SESSION['role'] ?? 'guest';
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -33,8 +40,8 @@
             </div>
 
             <div class="utility-links">
-                <a href="about.html">Our Story</a>
-                <a href="us.html">Visit Us</a>
+                <a href="about.php">Our Story</a>
+                <a href="us.php">Visit Us</a>
                 <a href="mailto:hello@mycoffeeshop.id">Contact</a>
             </div>
 
@@ -45,7 +52,7 @@
     <header class="site-header">
         <div class="container header-inner">
 
-            <a href="index.html" class="brand">
+            <a href="index.php" class="brand">
                 <span class="brand-mark">☼</span>
 
                 <span class="brand-name">
@@ -55,15 +62,37 @@
             </a>
 
             <nav class="main-nav" data-main-nav>
-                <a href="index.html">Home</a>
-                <a href="product.html">Product</a>
-                <a href="promo.html">Promo</a>
-                <a href="manfaat.html">Manfaat</a>
-                <a href="about.html">About</a>
-                <a href="us.html" class="active" aria-current="page">Us</a>
+                <a href="index.php">Home</a>
+                <a href="product.php">Product</a>
+                <a href="promo.php">Promo</a>
+                <a href="manfaat.php">Manfaat</a>
+                <a href="about.php">About</a>
+                <a href="us.php" class="active" aria-current="page">Us</a>
+
+                <?php if (!$isLoggedIn): ?>
+                    <a href="login.php">Login</a>
+                    <a href="register.php">Register</a>
+                <?php else: ?>
+                    <a href="auth/logout.php">Logout</a>
+                <?php endif; ?>
             </nav>
 
             <div class="header-actions">
+
+                <?php if ($isLoggedIn): ?>
+
+                    <span>
+                        Welcome,
+                        <?= htmlspecialchars($userName, ENT_QUOTES, 'UTF-8'); ?>
+                    </span>
+
+                    <?php if ($userRole === 'admin'): ?>
+                        <a href="admin/dashboard.php">Admin Dashboard</a>
+                    <?php else: ?>
+                        <a href="guest/dashboard.php">My Account</a>
+                    <?php endif; ?>
+
+                <?php endif; ?>
 
                 <button
                     class="theme-toggle"
@@ -229,7 +258,7 @@
                     to create a little moment worth remembering.
                 </p>
 
-                <a href="product.html" class="btn">
+                <a href="product.php" class="btn">
                     Explore Our Menu
                 </a>
 
@@ -348,7 +377,7 @@
                 We can't wait to welcome you.
             </p>
 
-            <a href="product.html" class="btn">
+            <a href="product.php" class="btn">
                 Discover Our Coffee
             </a>
 
@@ -378,12 +407,12 @@
 
                     <h4>Explore</h4>
 
-                    <a href="index.html">Home</a>
-                    <a href="product.html">Product</a>
-                    <a href="promo.html">Promo</a>
-                    <a href="manfaat.html">Manfaat</a>
-                    <a href="about.html">About</a>
-                    <a href="us.html">Us</a>
+                    <a href="index.php">Home</a>
+                    <a href="product.php">Product</a>
+                    <a href="promo.php">Promo</a>
+                    <a href="manfaat.php">Manfaat</a>
+                    <a href="about.php">About</a>
+                    <a href="us.php">Us</a>
 
                 </div>
 

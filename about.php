@@ -1,4 +1,12 @@
 
+<?php
+session_start();
+
+$isLoggedIn = isset($_SESSION['user_id']);
+$userName = $_SESSION['user_name'] ?? '';
+$userRole = $_SESSION['role'] ?? 'guest';
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -32,8 +40,8 @@
             </div>
 
             <div class="utility-links">
-                <a href="about.html">Our Story</a>
-                <a href="us.html">Visit Us</a>
+                <a href="about.php">Our Story</a>
+                <a href="us.php">Visit Us</a>
                 <a href="mailto:hello@mycoffeeshop.id">Contact</a>
             </div>
 
@@ -48,7 +56,7 @@
         <div class="header-inner">
 
             <!-- Brand -->
-            <a href="index.html" class="brand">
+            <a href="index.php" class="brand">
 
                 <span class="brand-mark">☼</span>
 
@@ -62,12 +70,12 @@
             <!-- Navigation -->
             <nav class="main-nav" data-main-nav>
 
-                <a href="index.html">Home</a>
-                <a href="product.html">Product</a>
-                <a href="promo.html">Promo</a>
-                <a href="manfaat.html">Manfaat</a>
-                <a href="about.html" class="active">About</a>
-                <a href="us.html">Us</a>
+                <a href="index.php">Home</a>
+                <a href="product.php">Product</a>
+                <a href="promo.php">Promo</a>
+                <a href="manfaat.php">Manfaat</a>
+                <a href="about.php" class="active">About</a>
+                <a href="us.php">Us</a>
 
             </nav>
 
@@ -89,6 +97,26 @@
                     ☰
                 </button>
 
+                <?php if (!$isLoggedIn): ?>
+
+                    <a href="login.php">Login</a>
+                    <a href="register.php">Register</a>
+
+                <?php else: ?>
+
+                    <span>
+                        Welcome,
+                        <?= htmlspecialchars($userName, ENT_QUOTES, 'UTF-8') ?>
+                    </span>
+
+                    <?php if ($userRole === 'admin'): ?>
+                        <a href="admin/dashboard.php">Dashboard</a>
+                    <?php endif; ?>
+
+                    <a href="auth/logout.php">Logout</a>
+
+                <?php endif; ?>
+
             </div>
 
         </div>
@@ -100,9 +128,7 @@
     ================================== -->
     <main>
 
-        <!-- =================================
-             HERO SECTION
-        ================================== -->
+        <!-- HERO SECTION -->
         <section class="page-hero about-page-hero">
 
             <div class="about-hero-content">
@@ -131,9 +157,7 @@
         </section>
 
 
-        <!-- =================================
-             OUR STORY
-        ================================== -->
+        <!-- OUR STORY -->
         <section class="section" id="our-story">
 
             <div class="split">
@@ -184,9 +208,7 @@
         </section>
 
 
-        <!-- =================================
-             MISSION & VISION
-        ================================== -->
+        <!-- MISSION & VISION -->
         <section class="section about-mission">
 
             <div class="section-heading">
@@ -207,7 +229,6 @@
 
             <div class="feature-grid about-mission-grid">
 
-                <!-- Mission -->
                 <article class="feature-card">
 
                     <div class="feature-icon">
@@ -226,7 +247,6 @@
 
                 </article>
 
-                <!-- Vision -->
                 <article class="feature-card">
 
                     <div class="feature-icon">
@@ -250,9 +270,7 @@
         </section>
 
 
-        <!-- =================================
-             OUR VALUES
-        ================================== -->
+        <!-- OUR VALUES -->
         <section class="section about-values">
 
             <div class="section-heading">
@@ -273,16 +291,11 @@
 
             <div class="feature-grid about-values-grid">
 
-                <!-- Quality -->
                 <article class="feature-card">
 
-                    <div class="feature-icon">
-                        01
-                    </div>
+                    <div class="feature-icon">01</div>
 
-                    <h3>
-                        Quality
-                    </h3>
+                    <h3>Quality</h3>
 
                     <p>
                         We care about ingredients, preparation,
@@ -291,16 +304,11 @@
 
                 </article>
 
-                <!-- Comfort -->
                 <article class="feature-card">
 
-                    <div class="feature-icon">
-                        02
-                    </div>
+                    <div class="feature-icon">02</div>
 
-                    <h3>
-                        Comfort
-                    </h3>
+                    <h3>Comfort</h3>
 
                     <p>
                         We want every guest to enjoy a relaxing
@@ -309,16 +317,11 @@
 
                 </article>
 
-                <!-- Connection -->
                 <article class="feature-card">
 
-                    <div class="feature-icon">
-                        03
-                    </div>
+                    <div class="feature-icon">03</div>
 
-                    <h3>
-                        Connection
-                    </h3>
+                    <h3>Connection</h3>
 
                     <p>
                         Coffee brings people together.
@@ -328,16 +331,11 @@
 
                 </article>
 
-                <!-- Passion -->
                 <article class="feature-card">
 
-                    <div class="feature-icon">
-                        04
-                    </div>
+                    <div class="feature-icon">04</div>
 
-                    <h3>
-                        Passion
-                    </h3>
+                    <h3>Passion</h3>
 
                     <p>
                         Every cup is prepared with care and a genuine
@@ -351,9 +349,7 @@
         </section>
 
 
-        <!-- =================================
-             COFFEE EXPERIENCE
-        ================================== -->
+        <!-- COFFEE EXPERIENCE -->
         <section class="section about-experience">
 
             <div class="split">
@@ -390,7 +386,7 @@
                         the people, and the memories created along the way.
                     </p>
 
-                    <a href="product.html" class="text-link">
+                    <a href="product.php" class="text-link">
                         Explore Our Menu →
                     </a>
 
@@ -401,9 +397,7 @@
         </section>
 
 
-        <!-- =================================
-             BRAND QUOTE
-        ================================== -->
+        <!-- BRAND QUOTE -->
         <section class="quote-band about-quote">
 
             <p>
@@ -418,9 +412,7 @@
         </section>
 
 
-        <!-- =================================
-             CALL TO ACTION
-        ================================== -->
+        <!-- CALL TO ACTION -->
         <section class="section about-cta">
 
             <div class="section-heading">
@@ -438,7 +430,7 @@
                     Come for the coffee, stay for the comfort.
                 </p>
 
-                <a href="us.html" class="btn">
+                <a href="us.php" class="btn">
                     Visit Our Shop
                 </a>
 
@@ -456,7 +448,6 @@
 
         <div class="footer-inner">
 
-            <!-- Footer Brand -->
             <div class="footer-brand">
 
                 <h3>
@@ -474,16 +465,14 @@
             <!-- Explore -->
             <div class="footer-nav">
 
-                <h4>
-                    Explore
-                </h4>
+                <h4>Explore</h4>
 
-                <a href="index.html">Home</a>
-                <a href="product.html">Product</a>
-                <a href="promo.html">Promo</a>
-                <a href="manfaat.html">Manfaat</a>
-                <a href="about.html">About</a>
-                <a href="us.html">Us</a>
+                <a href="index.php">Home</a>
+                <a href="product.php">Product</a>
+                <a href="promo.php">Promo</a>
+                <a href="manfaat.php">Manfaat</a>
+                <a href="about.php">About</a>
+                <a href="us.php">Us</a>
 
             </div>
 
@@ -491,9 +480,7 @@
             <!-- Contact -->
             <div class="footer-nav">
 
-                <h4>
-                    Contact
-                </h4>
+                <h4>Contact</h4>
 
                 <a href="mailto:hello@mycoffeeshop.id">
                     hello@mycoffeeshop.id
