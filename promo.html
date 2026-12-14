@@ -1,29 +1,41 @@
 
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Discover seasonal promotions and special coffee offers at My Coffee Shop.">
+
+    <meta name="description"
+        content="Discover seasonal promotions and special coffee offers at My Coffee Shop.">
+
+    <meta name="theme-color" content="#f8f5ef">
 
     <title>Special Offers | My Coffee Shop</title>
 
     <!-- GOOGLE FONTS -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
+        rel="stylesheet">
 
     <!-- CSS -->
     <link rel="stylesheet" href="style/style.css">
 
     <!-- JAVASCRIPT -->
-    <script src="javascript/script.js" defer></script>
+    <script src="script/script.js" defer></script>
+
 </head>
 
 <body>
 
+    <!-- ================================= -->
     <!-- TOP BAR -->
+    <!-- ================================= -->
+
     <div class="utility-bar">
+
         <div class="container utility-inner">
 
             <div class="location-line">
@@ -32,64 +44,106 @@
             </div>
 
             <div class="utility-links">
+
                 <a href="about.html">Our Story</a>
+
                 <a href="us.html">Visit Us</a>
+
                 <a href="mailto:hello@mycoffeeshop.id">
                     hello@mycoffeeshop.id
                 </a>
+
             </div>
 
         </div>
+
     </div>
 
 
-    <!-- NAVIGATION -->
+    <!-- ================================= -->
+    <!-- HEADER / NAVIGATION -->
+    <!-- ================================= -->
+
     <header class="site-header">
+
         <div class="container header-inner">
 
             <a href="index.html" class="brand">
+
                 <span class="brand-mark">☼</span>
 
                 <span class="brand-name">
+
                     My Coffee Shop
-                    <small>COFFEE · COMFORT · COMMUNITY</small>
+
+                    <small>
+                        COFFEE · COMFORT · COMMUNITY
+                    </small>
+
                 </span>
+
             </a>
 
+
             <nav class="main-nav" data-main-nav>
+
                 <a href="index.html">Home</a>
+
                 <a href="product.html">Product</a>
+
                 <a href="promo.html" aria-current="page">Promo</a>
+
                 <a href="manfaat.html">Manfaat</a>
+
                 <a href="about.html">About</a>
+
                 <a href="us.html">Us</a>
+
             </nav>
+
 
             <div class="header-actions">
 
-                <button class="theme-toggle"
+                <button
+                    class="theme-toggle"
                     type="button"
                     data-theme-toggle
                     aria-label="Switch color theme">
+
                     ☾
+
                 </button>
 
-                <button class="menu-toggle"
+
+                <button
+                    class="menu-toggle"
                     type="button"
                     data-menu-toggle
                     aria-label="Open navigation"
                     aria-expanded="false">
+
                     ☰
+
                 </button>
 
             </div>
+
         </div>
+
     </header>
 
 
+    <!-- ================================= -->
+    <!-- MAIN CONTENT -->
+    <!-- ================================= -->
+
     <main>
 
+
+        <!-- ================================= -->
         <!-- PROMO HERO -->
+        <!-- ================================= -->
+
         <section class="page-hero promo-hero">
 
             <div class="container">
@@ -98,7 +152,9 @@
                     SOMETHING SPECIAL IS BREWING
                 </div>
 
-                <h1>Special Offers & Promotions</h1>
+                <h1>
+                    Special Offers & Promotions
+                </h1>
 
                 <p>
                     A little something extra to make your
@@ -111,7 +167,10 @@
         </section>
 
 
+        <!-- ================================= -->
         <!-- HOLIDAY CAMPAIGN -->
+        <!-- ================================= -->
+
         <section class="holiday-section">
 
             <div class="container">
@@ -137,8 +196,13 @@
                         </p>
 
                         <div class="holiday-discount">
+
                             <strong>25%</strong>
-                            <span>OFF SELECTED DRINKS</span>
+
+                            <span>
+                                OFF SELECTED DRINKS
+                            </span>
+
                         </div>
 
                         <a href="product.html" class="btn">
@@ -147,11 +211,13 @@
 
                     </div>
 
+
                     <div class="holiday-image">
 
                         <img
                             src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=1000&q=85"
-                            alt="Warm festive coffee">
+                            alt="Warm festive coffee"
+                            loading="lazy">
 
                         <div class="image-caption">
                             A season full of warmth and coffee.
@@ -166,7 +232,10 @@
         </section>
 
 
+        <!-- ================================= -->
         <!-- COUNTDOWN TIMER -->
+        <!-- ================================= -->
+
         <section class="countdown-section">
 
             <div class="container countdown-container">
@@ -189,41 +258,65 @@
                 </div>
 
 
-                <div class="countdown"
+                <div
+                    class="countdown"
                     id="holidayCountdown"
                     data-end="2026-12-31T23:59:59+07:00">
 
                     <div class="time-box">
+
                         <strong id="days">00</strong>
+
                         <span>DAYS</span>
+
                     </div>
+
 
                     <div class="time-separator">:</div>
 
+
                     <div class="time-box">
+
                         <strong id="hours">00</strong>
+
                         <span>HOURS</span>
+
                     </div>
+
 
                     <div class="time-separator">:</div>
 
+
                     <div class="time-box">
+
                         <strong id="minutes">00</strong>
+
                         <span>MINUTES</span>
+
                     </div>
+
 
                     <div class="time-separator">:</div>
 
+
                     <div class="time-box">
+
                         <strong id="seconds">00</strong>
+
                         <span>SECONDS</span>
+
                     </div>
 
                 </div>
 
-                <p class="countdown-note" id="countdownMessage"
+
+                <p
+                    class="countdown-note"
+                    id="countdownMessage"
                     aria-live="polite">
+
                     Limited time only · Terms and conditions apply.
+
                 </p>
 
             </div>
@@ -231,7 +324,10 @@
         </section>
 
 
+        <!-- ================================= -->
         <!-- PROMOTION CARDS -->
+        <!-- ================================= -->
+
         <section class="section promo-list-section">
 
             <div class="container">
@@ -258,11 +354,13 @@
 
 
                     <!-- PROMO 1 -->
+
                     <article class="promo-card">
 
                         <img
                             src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=85"
-                            alt="Iced latte coffee">
+                            alt="Iced latte coffee"
+                            loading="lazy">
 
                         <div class="card-body">
 
@@ -270,7 +368,9 @@
                                 BUY 2 GET 1
                             </span>
 
-                            <h3>Share the Coffee Love</h3>
+                            <h3>
+                                Share the Coffee Love
+                            </h3>
 
                             <p>
                                 Buy two selected coffee drinks
@@ -278,10 +378,13 @@
                             </p>
 
                             <div class="promo-bottom">
+
                                 <span>Every Weekend</span>
+
                                 <a href="product.html" class="text-link">
                                     View Menu →
                                 </a>
+
                             </div>
 
                         </div>
@@ -290,11 +393,13 @@
 
 
                     <!-- PROMO 2 -->
+
                     <article class="promo-card">
 
                         <img
                             src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85"
-                            alt="Coffee and breakfast">
+                            alt="Coffee and breakfast"
+                            loading="lazy">
 
                         <div class="card-body">
 
@@ -302,7 +407,9 @@
                                 20% OFF
                             </span>
 
-                            <h3>Morning Coffee Ritual</h3>
+                            <h3>
+                                Morning Coffee Ritual
+                            </h3>
 
                             <p>
                                 Start your morning right with
@@ -310,10 +417,13 @@
                             </p>
 
                             <div class="promo-bottom">
+
                                 <span>08:00 AM – 11:00 AM</span>
+
                                 <a href="product.html" class="text-link">
                                     View Menu →
                                 </a>
+
                             </div>
 
                         </div>
@@ -322,11 +432,13 @@
 
 
                     <!-- PROMO 3 -->
+
                     <article class="promo-card">
 
                         <img
                             src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=900&q=85"
-                            alt="Special coffee drink">
+                            alt="Special coffee drink"
+                            loading="lazy">
 
                         <div class="card-body">
 
@@ -334,7 +446,9 @@
                                 SPECIAL PRICE
                             </span>
 
-                            <h3>Signature Coffee Day</h3>
+                            <h3>
+                                Signature Coffee Day
+                            </h3>
 
                             <p>
                                 Enjoy our signature coffee collection
@@ -342,10 +456,13 @@
                             </p>
 
                             <div class="promo-bottom">
+
                                 <span>Every Friday</span>
+
                                 <a href="product.html" class="text-link">
                                     View Menu →
                                 </a>
+
                             </div>
 
                         </div>
@@ -360,7 +477,10 @@
         </section>
 
 
+        <!-- ================================= -->
         <!-- SEASONAL COLLECTION -->
+        <!-- ================================= -->
+
         <section class="season-section">
 
             <div class="container season-inner">
@@ -369,9 +489,11 @@
 
                     <img
                         src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=1000&q=85"
-                        alt="Freshly brewed seasonal coffee">
+                        alt="Freshly brewed seasonal coffee"
+                        loading="lazy">
 
                 </div>
+
 
                 <div class="season-content">
 
@@ -390,11 +512,23 @@
                         your everyday coffee experience.
                     </p>
 
+
                     <ul class="season-list">
-                        <li>✦ Carefully selected coffee beans</li>
-                        <li>✦ Special seasonal recipes</li>
-                        <li>✦ Limited-time menu selections</li>
+
+                        <li>
+                            ✦ Carefully selected coffee beans
+                        </li>
+
+                        <li>
+                            ✦ Special seasonal recipes
+                        </li>
+
+                        <li>
+                            ✦ Limited-time menu selections
+                        </li>
+
                     </ul>
+
 
                     <a href="product.html" class="btn">
                         Discover Our Menu →
@@ -407,17 +541,23 @@
         </section>
 
 
-        <!-- TERMS -->
+        <!-- ================================= -->
+        <!-- TERMS AND CONDITIONS -->
+        <!-- ================================= -->
+
         <section class="section">
 
             <div class="container terms-box">
 
                 <div>
+
                     <div class="eyebrow">
                         A LITTLE REMINDER
                     </div>
 
-                    <h2>Promotion Information</h2>
+                    <h2>
+                        Promotion Information
+                    </h2>
 
                     <p>
                         Promotions are available for selected
@@ -426,7 +566,9 @@
                         otherwise. Please check with our staff
                         for complete promotion details.
                     </p>
+
                 </div>
+
 
                 <a href="us.html" class="text-link">
                     Contact Us →
@@ -437,7 +579,10 @@
         </section>
 
 
+        <!-- ================================= -->
         <!-- FINAL CTA -->
+        <!-- ================================= -->
+
         <section class="quote-band">
 
             <div class="eyebrow">
@@ -461,15 +606,20 @@
 
         </section>
 
+
     </main>
 
 
+    <!-- ================================= -->
     <!-- FOOTER -->
+    <!-- ================================= -->
+
     <footer class="site-footer">
 
         <div class="container footer-inner">
 
             <div>
+
                 <a href="index.html" class="footer-brand">
                     My Coffee Shop
                 </a>
@@ -477,19 +627,30 @@
                 <p>
                     Good coffee, made for good moments.
                 </p>
+
             </div>
 
+
             <nav class="footer-nav">
+
                 <a href="index.html">Home</a>
+
                 <a href="product.html">Product</a>
+
                 <a href="promo.html">Promo</a>
+
                 <a href="manfaat.html">Manfaat</a>
+
                 <a href="about.html">About</a>
+
                 <a href="us.html">Us</a>
+
             </nav>
 
+
             <p>
-                © 2026 My Coffee Shop. All rights reserved.
+                © <span data-footer-year>2026</span>
+                My Coffee Shop. All rights reserved.
             </p>
 
         </div>
@@ -497,88 +658,108 @@
     </footer>
 
 
-    <!-- COUNTDOWN JAVASCRIPT -->
+    <!-- ================================= -->
+    <!-- PROMO COUNTDOWN SCRIPT -->
+    <!-- ================================= -->
+
     <script>
 
-        const countdown = document.getElementById(
-            "holidayCountdown"
-        );
+        document.addEventListener("DOMContentLoaded", function () {
 
-        const endDate = new Date(
-            countdown.dataset.end
-        ).getTime();
+            const countdown = document.getElementById(
+                "holidayCountdown"
+            );
 
-        const daysElement = document.getElementById("days");
-        const hoursElement = document.getElementById("hours");
-        const minutesElement = document.getElementById("minutes");
-        const secondsElement = document.getElementById("seconds");
+            if (!countdown) return;
 
-        const message = document.getElementById(
-            "countdownMessage"
-        );
+            const endDate = new Date(
+                countdown.dataset.end
+            ).getTime();
 
-        function updateCountdown() {
+            const daysElement = document.getElementById("days");
 
-            const now = Date.now();
+            const hoursElement = document.getElementById("hours");
 
-            const distance = endDate - now;
+            const minutesElement = document.getElementById("minutes");
 
-            if (distance <= 0) {
+            const secondsElement = document.getElementById("seconds");
 
-                countdown.innerHTML = `
-                    <div class="offer-ended">
-                        HOLIDAY OFFER HAS ENDED
-                    </div>
-                `;
+            const message = document.getElementById(
+                "countdownMessage"
+            );
 
-                message.textContent =
-                    "Thank you for celebrating the holiday season with us!";
 
-                clearInterval(timerInterval);
+            function updateCountdown() {
 
-                return;
+                const now = Date.now();
+
+                const distance = endDate - now;
+
+
+                if (distance <= 0) {
+
+                    countdown.innerHTML = `
+                        <div class="offer-ended">
+                            HOLIDAY OFFER HAS ENDED
+                        </div>
+                    `;
+
+                    message.textContent =
+                        "Thank you for celebrating the holiday season with us!";
+
+                    clearInterval(timerInterval);
+
+                    return;
+
+                }
+
+
+                const days = Math.floor(
+                    distance / (1000 * 60 * 60 * 24)
+                );
+
+                const hours = Math.floor(
+                    (distance % (1000 * 60 * 60 * 24)) /
+                    (1000 * 60 * 60)
+                );
+
+                const minutes = Math.floor(
+                    (distance % (1000 * 60 * 60)) /
+                    (1000 * 60)
+                );
+
+                const seconds = Math.floor(
+                    (distance % (1000 * 60)) / 1000
+                );
+
+
+                daysElement.textContent =
+                    String(days).padStart(2, "0");
+
+                hoursElement.textContent =
+                    String(hours).padStart(2, "0");
+
+                minutesElement.textContent =
+                    String(minutes).padStart(2, "0");
+
+                secondsElement.textContent =
+                    String(seconds).padStart(2, "0");
+
             }
 
-            const days = Math.floor(
-                distance / (1000 * 60 * 60 * 24)
+
+            updateCountdown();
+
+            const timerInterval = setInterval(
+                updateCountdown,
+                1000
             );
 
-            const hours = Math.floor(
-                (distance % (1000 * 60 * 60 * 24)) /
-                (1000 * 60 * 60)
-            );
-
-            const minutes = Math.floor(
-                (distance % (1000 * 60 * 60)) /
-                (1000 * 60)
-            );
-
-            const seconds = Math.floor(
-                (distance % (1000 * 60)) / 1000
-            );
-
-            daysElement.textContent =
-                String(days).padStart(2, "0");
-
-            hoursElement.textContent =
-                String(hours).padStart(2, "0");
-
-            minutesElement.textContent =
-                String(minutes).padStart(2, "0");
-
-            secondsElement.textContent =
-                String(seconds).padStart(2, "0");
-
-        }
-
-        updateCountdown();
-
-        const timerInterval = setInterval(
-            updateCountdown,
-            1000
-        );
+        });
 
     </script>
 
+
 </body>
+
 </html>
